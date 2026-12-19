@@ -1,15 +1,5 @@
-// Builds .build/: the desktop app's sources with this repository's Android files over them.
-//
-//   1. PremovedDrill/src and /public are copied to .build/ (read only: the desktop app is never written).
-//   2. This repository's src/ is copied over them: whole files that differ on Android, and src/mobile/.
-//   3. The edits in tools/patches.mjs are applied; each must match exactly once.
-//   4. Desktop shell modules are bundled from the desktop app as ES modules into .build/src/mobile/core/,
-//      unchanged, so the logic stays the desktop's (tools/shell-modules.mjs).
-//   5. The third-party notices are written to .build/public/licenses/ (tools/third-party.mjs).
-//
-// The desktop app is looked for in PREMOVEDDRILL_DESKTOP, else in desktop/ (the git submodule), else in
-// ../PremovedDrill beside this folder.
-// `--check` stops after step 3: it only tells whether this repository still fits the desktop app.
+// Builds .build/: the desktop sources, this repo's src/ over them, tools/patches.mjs applied.
+// --check stops after the patches.
 
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,7 +47,7 @@ function copyTrees() {
 	mkdirSync(OUT, { recursive: true });
 	cpSync(join(DESKTOP, 'src'), join(OUT, 'src'), { recursive: true });
 	cpSync(join(DESKTOP, 'public'), join(OUT, 'public'), { recursive: true });
-	// The website's own files (Cloudflare Pages, search engines, link previews): nothing for the app.
+	// The website's own files: nothing for the app.
 	for (const name of ['_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'social-banner.png']) {
 		rmSync(join(OUT, 'public', name), { force: true });
 	}
@@ -102,7 +92,7 @@ async function bundleShell() {
 		esbuild,
 		desktop: DESKTOP,
 		out: join(mobileSrc, 'core'),
-		// The desktop's own node_modules may be missing (a submodule checkout): this repository's are used.
+		// A submodule checkout has no node_modules: this repo's are used.
 		nodePaths: [join(ROOT, 'node_modules')],
 	});
 }

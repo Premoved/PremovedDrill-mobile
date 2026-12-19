@@ -1,16 +1,12 @@
-// The desktop shell modules the Android app runs as they are, bundled from PremovedDrill/shell/local into
-// .build/src/mobile/core/ by tools/prepare.mjs. They may import no Node module: one that does stops the
-// bundle, which is the point: a new Node dependency on the desktop must be looked at before it reaches the phone.
+// Desktop shell modules bundled unchanged; a Node import stops the bundle on purpose.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SHELL_MODULES = [
-	// Collections: reading and writing PGN (store.js).
 	{ name: 'pgn.js' },
 ];
 
-/** esbuild: the build's esbuild module. desktop: the desktop app's folder. out: .build/src/mobile/core. */
 export async function bundleShellModules({ esbuild, desktop, out, nodePaths = [] }) {
 	mkdirSync(out, { recursive: true });
 	for (const { name } of SHELL_MODULES) {

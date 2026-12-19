@@ -1,5 +1,4 @@
-// Android counterpart of PremovedDrill/shell/local/settings.js: the same value and methods, kept in
-// the WebView's localStorage (the app's private data) instead of local-resources.json.
+// Android counterpart of shell/local/settings.js, kept in localStorage.
 
 const KEY = 'premoveddrill.local-resources';
 

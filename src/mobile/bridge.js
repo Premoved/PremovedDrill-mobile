@@ -1,6 +1,4 @@
-// Android counterpart of PremovedDrill/shell/local/bridge.js + the ipcMain handler in main.js:
-// the same methods and the same { ok, value } / { ok: false, code, message } answers, so the page's
-// AgentBridgeService works unchanged.
+// Android counterpart of shell/local/bridge.js: the same methods and { ok, value } answers.
 
 import { MOBILE_VERSION } from './version';
 import { coded } from './store.js';
@@ -41,7 +39,6 @@ export class Bridge {
 				message: error && error.message ? error.message : String(error),
 			};
 		} finally {
-			// Where the time goes, for chrome://inspect (the console of the app's page).
 			console.info(`[timing] ${method} ${Math.round(performance.now() - started)} ms`);
 		}
 	}
@@ -68,7 +65,7 @@ export class Bridge {
 
 			'store.location': () => this.store.location(),
 			'store.choose': () => this.chooseFolder(),
-			// The folder is in the device's storage: there is no file manager to show it in.
+			// Nothing to reveal: the folder is in the device's storage.
 			'store.reveal': () => true,
 
 			'folder.shelf': ({ kind, color }) => this.store.shelf(kind, color ?? null),
@@ -115,8 +112,7 @@ export class Bridge {
 		};
 	}
 
-	// As on the desktop, the parent folder is picked and PremovedPrep/ is created inside it. The system
-	// picker opens on Documents, so one tap ("Use this folder") keeps everything in Documents/PremovedPrep.
+	// The parent is picked and PremovedPrep/ made inside it; the picker opens on Documents.
 	async chooseFolder() {
 		const picked = await this.native.folderPick();
 		if (!picked.picked) {
