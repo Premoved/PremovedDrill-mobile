@@ -571,7 +571,7 @@ html.android .home-page .hero-body {
 		flex: 1 1 auto;
 		min-height: 0;
 		grid-template-columns: minmax(0, 1fr) !important;
-		grid-template-rows: repeat(3, minmax(0, 1fr));
+		grid-template-rows: repeat(4, minmax(0, 1fr));
 		gap: 0.75rem !important;
 	}
 
@@ -589,7 +589,7 @@ html.android .home-page .hero-body {
 	html.android .home-page .tiles {
 		flex: 1 1 auto;
 		grid-template-columns: minmax(0, 1fr) !important;
-		grid-template-rows: repeat(3, minmax(min-content, 1fr));
+		grid-template-rows: repeat(4, minmax(min-content, 1fr));
 		gap: 0.6rem !important;
 	}
 
@@ -627,8 +627,8 @@ html.android .home-page .hero-body {
 	}
 
 	html.android .home-page .tiles {
-		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-		grid-template-rows: minmax(0, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		grid-template-rows: repeat(2, minmax(0, 1fr));
 		gap: 1rem !important;
 	}
 }
@@ -685,7 +685,7 @@ html.android app-game-file-dialog .tc-option {
 	min-height: 40px !important;
 }
 
-html.android :is(app-drill-page, app-history-page) :is(button.primary, button.secondary, .drill-btn) {
+html.android :is(app-drill-page, app-bucket-page, app-history-page) :is(button.primary, button.secondary, .drill-btn) {
 	min-height: 44px !important;
 }
 
@@ -694,11 +694,15 @@ html.android app-drill-page .side-toggle button {
 	padding: 0 1.1rem !important;
 }
 
-html.android app-drill-page .entry-row input[type='checkbox'] {
+html.android :is(app-drill-page .entry-row, app-bucket-page .collection-card) input[type='checkbox'] {
 	width: 20px;
 	height: 20px;
 }
 
-html.android app-drill-page .play .actions button {
+html.android :is(app-drill-page, app-bucket-page) .play .actions button {
 	min-height: 46px !important;
+}
+
+html.android app-drill-page .chip {
+	min-height: 40px !important;
 }
